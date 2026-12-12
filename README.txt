@@ -14,7 +14,7 @@ Installation :
 
 
 Open-source review files:
-- LICENSE: MIT License (OSI-approved).
+- LICENSE: BSD-3-Clause License (OSI-approved).
 - CODE_OF_CONDUCT.md: Contributor Covenant-based Code of Conduct.
 - The website footer links directly to both documents and to Netlify.
 
