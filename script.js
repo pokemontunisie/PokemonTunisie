@@ -13,6 +13,7 @@ const favoritesButton = document.getElementById("favorites-filter");
 const favoritesCount = document.getElementById("favorites-count");
 
 let activeCategory = "Tous";
+let activeLabel = "";
 let favoritesOnly = false;
 let favorites = new Set();
 let cart = [];
@@ -46,11 +47,12 @@ function visibleProducts() {
 
   let result = products.filter(p => {
     const categoryMatch = activeCategory === "Tous" || p.category === activeCategory;
-    const queryMatch = `${p.name} ${p.category} ${p.label || ""}`.toLocaleLowerCase("fr").includes(query);
+    const labelMatch = !activeLabel || (activeLabel === "special" && Boolean(p.specialEdition));
+    const queryMatch = `${p.name} ${p.category} ${p.type || ""} ${p.label || ""}`.toLocaleLowerCase("fr").includes(query);
     const favoriteMatch = !favoritesOnly || favorites.has(p.name);
     const priceMatch = Number(p.price) <= maxPrice;
     const stockMatch = !onlyAvailable || Boolean(p.available);
-    return categoryMatch && queryMatch && favoriteMatch && priceMatch && stockMatch;
+    return categoryMatch && labelMatch && queryMatch && favoriteMatch && priceMatch && stockMatch;
   });
 
   const sort = sortSelect.value;
@@ -75,19 +77,20 @@ function renderProducts() {
     return `
       <article class="product-card" data-index="${idx}">
         <div class="product-image" title="Cliquer pour agrandir">
-          <span class="product-label">${safeText(p.label || p.category)}</span>
+          <span class="product-label">${safeText(p.label || p.type || p.category)}</span>
           <button class="favorite-btn ${isFav ? "is-favorite" : ""}" type="button" data-favorite="${safeText(p.name)}" aria-label="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}" aria-pressed="${isFav}">${isFav ? "♥" : "♡"}</button>
           ${p.image
             ? `<img class="product-photo" src="${safeText(p.image)}" alt="${safeText(p.name)}" loading="lazy" tabindex="0" role="button" aria-label="Voir la photo de ${safeText(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
             : ""}
           <span class="emoji" aria-hidden="true" style="${p.image ? "display:none" : ""}">${safeText(p.emoji || "🃏")}</span>
+          <button class="product-details-btn" type="button" data-product-name="${safeText(p.name)}">Voir la fiche <span>↗</span></button>
         </div>
         <div class="product-info">
-          <div class="product-category">${safeText(p.category)}</div>
+          <div class="product-category">${safeText(p.category)} <span>· ${safeText(p.type || "Article Pokémon")}</span></div>
           <h3 class="qv-trigger" data-product-name="${safeText(p.name)}" title="Aperçu rapide">${safeText(p.name)}</h3>
           <div class="product-stock-tag ${p.available ? "" : "is-sold"}">${p.available ? "● Disponible" : "● Indisponible"}</div>
           <div class="product-bottom">
-            <span class="price">${safeText(p.price)} DT</span>
+            <span class="price">${p.originalPrice ? `<span class="price-current">${safeText(p.price)} DT</span><span class="price-old">${safeText(p.originalPrice)} DT</span>` : `${safeText(p.price)} DT`}</span>
             <div class="card-cta-group">
               ${p.available
                 ? `<button class="add-cart-btn" type="button" data-add-cart="${safeText(p.name)}" title="Ajouter au panier">+ Panier</button>
@@ -210,7 +213,13 @@ function openQuickView(productName) {
   document.getElementById("qv-label").textContent = prod.label || prod.category;
   document.getElementById("qv-category").textContent = prod.category;
   document.getElementById("qv-title").textContent = prod.name;
-  document.getElementById("qv-price").textContent = `${prod.price} DT`;
+  document.getElementById("qv-type").textContent = prod.type || "—";
+  document.getElementById("qv-family").textContent = prod.category || "—";
+  document.getElementById("qv-edition").textContent = prod.label || "Standard";
+  document.getElementById("qv-desc").textContent = prod.description || "Article du catalogue PokémonTunisie.";
+  document.getElementById("qv-price").innerHTML = prod.originalPrice
+    ? `<strong>${safeText(prod.price)} DT</strong> <del>${safeText(prod.originalPrice)} DT</del>`
+    : `${safeText(prod.price)} DT`;
   const imgEl = document.getElementById("qv-image");
   imgEl.src = prod.image || "images/pokemon-tunisie-logo.jpg";
   imgEl.alt = prod.name;
@@ -257,10 +266,16 @@ document.getElementById("qv-zoom").addEventListener("click", () => {
 
 /* Catalog events */
 filters.addEventListener("click", event => {
-  const button = event.target.closest("button[data-category]");
+  const button = event.target.closest("button[data-category], button[data-label]");
   if (!button) return;
-  activeCategory = button.dataset.category;
-  filters.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === button));
+  if (button.dataset.label) {
+    activeLabel = activeLabel === button.dataset.label ? "" : button.dataset.label;
+    activeCategory = "Tous";
+  } else {
+    activeCategory = button.dataset.category;
+    activeLabel = "";
+  }
+  filters.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === button || (button.dataset.label && b.dataset.label === activeLabel)));
   renderProducts();
 });
 
@@ -291,7 +306,7 @@ grid.addEventListener("click", event => {
     return;
   }
 
-  const qvTrigger = event.target.closest(".qv-trigger");
+  const qvTrigger = event.target.closest("[data-product-name]");
   if (qvTrigger) {
     openQuickView(qvTrigger.dataset.productName);
     return;
@@ -303,6 +318,7 @@ grid.addEventListener("click", event => {
 
 document.getElementById("reset-catalog").addEventListener("click", () => {
   activeCategory = "Tous";
+  activeLabel = "";
   searchInput.value = "";
   priceFilter.value = "all";
   sortSelect.value = "featured";
@@ -314,21 +330,27 @@ document.getElementById("reset-catalog").addEventListener("click", () => {
 
 document.getElementById("whatsapp-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Bonjour, je souhaite avoir des informations sur vos articles Pokémon.")}`;
 
-/* Mobile menu */
-const toggle = document.querySelector(".menu-toggle");
-toggle.addEventListener("click", () => {
-  const nav = document.querySelector("nav");
-  const opened = nav.style.display === "flex";
-  nav.style.display = opened ? "none" : "flex";
-  nav.style.position = "absolute";
-  nav.style.top = "70px";
-  nav.style.left = "0";
-  nav.style.right = "0";
-  nav.style.padding = "20px";
-  nav.style.background = "#111015";
-  nav.style.flexDirection = "column";
-  nav.style.zIndex = "35";
-  toggle.setAttribute("aria-expanded", String(!opened));
+/* Accessible responsive navigation */
+const menuToggle = document.querySelector(".menu-toggle");
+const primaryNavigation = document.getElementById("primary-navigation");
+
+function setNavigationOpen(open) {
+  primaryNavigation.classList.toggle("is-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  menuToggle.textContent = open ? "×" : "☰";
+}
+
+menuToggle.addEventListener("click", () => {
+  setNavigationOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+});
+
+primaryNavigation.addEventListener("click", event => {
+  if (event.target.closest("a")) setNavigationOpen(false);
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 650) setNavigationOpen(false);
 });
 
 /* Photo Lightbox */
@@ -366,6 +388,7 @@ photoLightbox.addEventListener("click", event => {
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
+    if (menuToggle.getAttribute("aria-expanded") === "true") setNavigationOpen(false);
     if (photoLightbox.classList.contains("open")) closeProductPhoto();
     else if (qvModal.classList.contains("open")) closeQuickView();
     else if (cartDrawer.classList.contains("open")) closeCart();

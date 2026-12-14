@@ -27,7 +27,7 @@
       <img class="brand-logo" src="images/pokemon-tunisie-logo.jpg" alt="Logo PokémonTunisie">
       <span class="brand-name">PokémonTunisie</span>
     </a>
-    <nav aria-label="Navigation principale">
+    <nav id="primary-navigation" aria-label="Navigation principale">
       <a href="#shop">Boutique</a>
       <a href="#about">À propos</a>
       <a href="#faq">FAQ</a>
@@ -36,11 +36,11 @@
     <div class="header-actions">
       <button class="cart-trigger" id="open-cart-btn" type="button" aria-label="Ouvrir le panier">
         <span>🛒 Panier</span>
-        <strong class="cart-count" id="cart-count">0</strong>
+        <strong class="cart-count" id="cart-count" aria-live="polite">0</strong>
       </button>
       <a class="header-whatsapp" href="https://wa.me/33769558415" target="_blank" rel="noopener" aria-label="Contacter PokémonTunisie sur WhatsApp">WhatsApp ↗</a>
     </div>
-    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="primary-navigation" aria-expanded="false">☰</button>
   </header>
 
   <main>
@@ -143,9 +143,9 @@
         <button class="filter active" data-category="Tous">Tout voir</button>
         <button class="filter" data-category="Displays">Displays</button>
         <button class="filter" data-category="Cartes rares">Cartes rares</button>
-        <button class="filter" data-category="Vintage">Vintage</button>
+        
         <button class="filter" data-category="Paquets">Paquets</button>
-        <button class="filter" data-category="ÉDITION SPÉCIALE">Édition spéciale</button>
+        <button class="filter" data-label="special">Édition spéciale</button>
       </div>
 
       <div class="product-grid" id="product-grid"></div>
@@ -278,11 +278,16 @@
       <div class="quickview-details">
         <div class="qv-category" id="qv-category">CATÉGORIE</div>
         <h3 id="qv-title">Titre du produit</h3>
+        <div class="qv-facts" aria-label="Informations sur le produit">
+          <div><span>Type</span><strong id="qv-type">—</strong></div>
+          <div><span>Catégorie</span><strong id="qv-family">—</strong></div>
+          <div><span>Édition</span><strong id="qv-edition">—</strong></div>
+        </div>
         <div class="qv-price-row">
           <span class="qv-price" id="qv-price">0 DT</span>
           <span class="qv-stock" id="qv-stock">Disponible</span>
         </div>
-        <p class="qv-desc">Pièce de collection PokémonTunisie. Cliquez sur « Zoomer la photo » pour inspecter les détails ou envoyez votre demande directement sur WhatsApp.</p>
+        <p class="qv-desc" id="qv-desc">Découvrez les détails de cet article.</p>
         <div class="qv-actions">
           <button class="qv-add-cart" id="qv-add-cart" type="button">+ Ajouter au panier</button>
           <a class="qv-whatsapp" id="qv-whatsapp" href="#" target="_blank" rel="noopener">Commander sur WhatsApp ↗</a>
