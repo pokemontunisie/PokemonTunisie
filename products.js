@@ -224,12 +224,11 @@ const products = [
   {
     "name": "Carchacrok ex de Cynthia",
     "category": "Cartes rares",
-    "type": "Carte gradée PSA 10",
+    "type": "Carte à collectionner",
     "price": 900,
     "image": "images/Cynthia’s Garchomp ex Cosmic Display.webp",
-    "label": "PSA 10",
     "specialEdition": false,
-    "description": "Carte Carchacrok ex de Cynthia 232/182 de Rivalités Destinées, gradée PSA 10 selon l’étiquette visible.",
+    "description": "Carte Carchacrok ex de Cynthia 232/182 de Rivalités Destinées.",
     "available": true
   },
   {
