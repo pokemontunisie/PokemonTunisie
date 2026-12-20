@@ -37,7 +37,7 @@ const products = [
     "name": "Coffrets Classeur Pokémon – 30 Ans",
     "category": "Displays",
     "type": "Coffret classeur",
-    "price": 500,
+    "price": 450,
     "image": "images/Pokémon 30th Anniversary Collection Showcase.jpg",
     "label": "30ᵉ ANNIVERSAIRE",
     "specialEdition": true,
@@ -48,23 +48,25 @@ const products = [
     "name": "Collection Ultra-Premium 30ᵉ Anniversaire – Soirée (featuring Noctali-ex / Umbreon)",
     "category": "Displays",
     "type": "Coffret Ultra-Premium",
-    "price": 3500,
+    "price": 3000,
     "image": "images/Cosmic Pokémon Anniversary Showcase.jpg",
     "label": "30ᵉ ANNIVERSAIRE",
     "specialEdition": true,
     "description": "Collection Ultra-Premium du 30ᵉ anniversaire — édition Soirée, avec Noctali-ex / Umbreon.",
-    "available": true
+    "available": true,
+    "orderOnly": true
   },
   {
     "name": "Collection Ultra-Premium 30ᵉ Anniversaire – Journée (featuring Mentali-ex / Espeon)",
     "category": "Displays",
     "type": "Coffret Ultra-Premium",
-    "price": 3500,
+    "price": 3000,
     "image": "images/Pokémon Cosmic Celebration Collection.jpg",
     "label": "30ᵉ ANNIVERSAIRE",
     "specialEdition": true,
     "description": "Collection Ultra-Premium du 30ᵉ anniversaire — édition Journée, avec Mentali-ex / Espeon.",
-    "available": true
+    "available": true,
+    "orderOnly": true
   },
   {
     "name": "Boîte Méga-Dracaufeu Y-ex",
@@ -103,7 +105,7 @@ const products = [
     "name": "Blister Règne Delta",
     "category": "Paquets",
     "type": "Blister",
-    "price": 60,
+    "price": 45,
     "image": "images/Cosmic Mega Evolution Booster Showcase.jpg",
     "label": "VINTAGE",
     "specialEdition": false,
@@ -125,7 +127,7 @@ const products = [
     "name": "Collection Premium Métamorph 30ᵉ Anniversaire",
     "category": "Displays",
     "type": "Coffret Premium",
-    "price": 700,
+    "price": 750,
     "image": "images/Radiant Pokémon Collection Showcase.jpg",
     "label": "30ᵉ ANNIVERSAIRE",
     "specialEdition": true,
@@ -133,16 +135,15 @@ const products = [
     "available": true
   },
   {
-    "name": "Coffret Dresseur d'élite Méga-Évolution – Héros Transcendants",
+    "name": "Coffret Dresseur d'élite Méga-Évolution – Héros Transcendants (défaut de scellage)",
     "category": "Displays",
     "type": "ETB — Coffret Dresseur d’élite",
-    "price": 750,
+    "price": 700,
     "image": "images/Cosmic Pokémon Elite Trainer Box.jpg",
     "label": "MÉGA-ÉVOLUTION",
     "specialEdition": true,
-    "description": "Coffret Dresseur d’élite Méga-Évolution — Héros Transcendants.",
-    "available": true,
-    "originalPrice": 850
+    "description": "Coffret Dresseur d’élite Méga-Évolution — Héros Transcendants (défaut de scellage).",
+    "available": true
   },
   {
     "name": "Lot de boosters 30ᵉ Anniversaire",
@@ -229,7 +230,7 @@ const products = [
     "image": "images/Cynthia’s Garchomp ex Cosmic Display.webp",
     "specialEdition": false,
     "description": "Carte Carchacrok ex de Cynthia 232/182 de Rivalités Destinées.",
-    "available": true
+    "available": false
   },
   {
     "name": "Booster 30 ans",
@@ -257,7 +258,7 @@ const products = [
     "name": "Coffret mew two",
     "category": "Displays",
     "type": "Coffret — Figure Collection",
-    "price": 500,
+    "price": 450,
     "image": "images/Pokémon 30th Anniversary Collection Glow.webp",
     "label": "30ᵉ ANNIVERSAIRE",
     "specialEdition": true,
@@ -307,5 +308,18 @@ const products = [
     "specialEdition": false,
     "description": "Carte Plumeline ex 024 de la série Mega Evolution Black Star Promos, gradée PSA 9 selon l’étiquette visible.",
     "available": true
+  },
+
+  {
+    "name": "Tripack 30 ans",
+    "category": "Paquets",
+    "type": "Blister — Tripack (3 boosters)",
+    "price": 200,
+    "image": "images/Tripack 30 ans - Collection autocollant réajustable.webp",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection autocollant réajustable du 30ᵉ anniversaire : 3 boosters Pokémon 30ᵉ Anniversaire, 1 carte promo brillante (Lucario ou Noadkoko d’Alola selon le visuel) et 1 page d’autocollants réajustables.",
+    "available": true
   }
+
 ];

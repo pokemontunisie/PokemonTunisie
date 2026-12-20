@@ -88,14 +88,16 @@ function renderProducts() {
         <div class="product-info">
           <div class="product-category">${safeText(p.category)} <span>· ${safeText(p.type || "Article Pokémon")}</span></div>
           <h3 class="qv-trigger" data-product-name="${safeText(p.name)}" title="Aperçu rapide">${safeText(p.name)}</h3>
-          <div class="product-stock-tag ${p.available ? "" : "is-sold"}">${p.available ? "● Disponible" : "● Indisponible"}</div>
+          <div class="product-stock-tag ${p.orderOnly ? "is-order" : (p.available ? "" : "is-sold")}">${p.orderOnly ? "● Sur commande" : (p.available ? "● Disponible" : "● Vendu")}</div>
           <div class="product-bottom">
             <span class="price">${p.originalPrice ? `<span class="price-current">${safeText(p.price)} DT</span><span class="price-old">${safeText(p.originalPrice)} DT</span>` : `${safeText(p.price)} DT`}</span>
             <div class="card-cta-group">
-              ${p.available
-                ? `<button class="add-cart-btn" type="button" data-add-cart="${safeText(p.name)}" title="Ajouter au panier">+ Panier</button>
-                   <a class="order-small" href="${orderUrl(p)}" target="_blank" rel="noopener">Commander ↗</a>`
-                : `<span class="order-small sold">Indisponible</span>`}
+              ${p.orderOnly
+                ? `<a class="order-small order-only" href="${orderUrl(p)}" target="_blank" rel="noopener">Sur commande ↗</a>`
+                : (p.available
+                  ? `<button class="add-cart-btn" type="button" data-add-cart="${safeText(p.name)}" title="Ajouter au panier">+ Panier</button>
+                     <a class="order-small" href="${orderUrl(p)}" target="_blank" rel="noopener">Commander ↗</a>`
+                  : `<span class="order-small sold">Vendu</span>`)}
             </div>
           </div>
         </div>
@@ -225,12 +227,13 @@ function openQuickView(productName) {
   imgEl.alt = prod.name;
 
   const stockEl = document.getElementById("qv-stock");
-  stockEl.textContent = prod.available ? "En stock" : "Indisponible";
-  stockEl.classList.toggle("is-sold", !prod.available);
+  stockEl.textContent = prod.orderOnly ? "Sur commande" : (prod.available ? "En stock" : "Vendu");
+  stockEl.classList.toggle("is-sold", !prod.available && !prod.orderOnly);
+  stockEl.classList.toggle("is-order", Boolean(prod.orderOnly));
 
   const addBtn = document.getElementById("qv-add-cart");
-  addBtn.disabled = !prod.available;
-  addBtn.style.opacity = prod.available ? "1" : ".5";
+  addBtn.disabled = !prod.available || Boolean(prod.orderOnly);
+  addBtn.style.opacity = prod.available && !prod.orderOnly ? "1" : ".5";
   document.getElementById("qv-whatsapp").href = orderUrl(prod);
 
   qvModal.classList.add("open");
