@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PokémonTunisie : découvrez notre sélection de cartes, displays, paquets et objets de collection Pokémon. Commande et renseignements via WhatsApp.">
+  <meta name="theme-color" content="#09090c">
+  <meta property="og:description" content="La passion Pokémon, au service des collectionneurs en Tunisie.">
+  <meta property="og:site_name" content="Pokemontunisie">
+  <meta property="og:title" content="Pokemontunisie — Boutique officielle des collectionneurs">
+  <title>Pokemontunisie — Cartes & Collections Pokémon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <div class="announcement">
+    <span>⚡</span>
+    <span>LA PASSION POKÉMON, AU SERVICE DES COLLECTIONNEURS EN TUNISIE</span>
+    <span class="pill-badge">SÉLECTION COLLECTOR</span>
+    <a href="#contact">Une question ? Contactez-nous</a>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#">
+      <img class="brand-logo" src="images/pokemon-tunisie-logo.jpg" alt="Logo PokémonTunisie">
+      <span class="brand-name">PokémonTunisie</span>
+    </a>
+    <nav id="primary-navigation" aria-label="Navigation principale">
+      <a href="#shop">Boutique</a>
+      <a href="#about">À propos</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-trigger" id="open-cart-btn" type="button" aria-label="Ouvrir le panier">
+        <span>🛒 Panier</span>
+        <strong class="cart-count" id="cart-count" aria-live="polite">0</strong>
+      </button>
+      <a class="header-whatsapp" href="https://wa.me/33769558415" target="_blank" rel="noopener" aria-label="Contacter PokémonTunisie sur WhatsApp">WhatsApp ↗</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="primary-navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> CARTES, COFFRETS &amp; COLLECTIONS POKÉMON</div>
+        <h1>Attrapez vos<br><span>cartes favorites.</span></h1>
+        <p>Découvrez une sélection de cartes Pokémon, displays et trésors pour compléter votre collection.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shop">Voir la boutique <span>→</span></a>
+          <a class="text-link" href="#about">En savoir plus <span>↗</span></a>
+        </div>
+        <div class="hero-proof">
+          <div class="proof-avatars"><i>⚡</i><i>🔥</i><i>⭐</i></div>
+          <span>Une boutique dédiée aux fans et collectionneurs en Tunisie.</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Carte Pokémon Illustrator originale">
+        <div class="card-aura"></div>
+        <div class="card-orbit orbit-one"></div>
+        <div class="card-orbit orbit-two"></div>
+        <div class="card-pedestal"></div>
+        <img class="illustrator-card" src="images/illustrator-card-original.png" alt="Carte Pokémon Illustrator originale">
+        <div class="floating-tag tag-one">✦ CARTE LÉGENDAIRE</div>
+        <div class="floating-tag tag-two">PIÈCE DE COLLECTION</div>
+      </div>
+      <div class="hero-bottom"><span>01 / COLLECTION</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="trust-strip" aria-label="Engagements boutique">
+      <div>
+        <span class="trust-icon">✦</span>
+        <strong>Sélection passionnée &amp; authentique</strong>
+        <small>Cartes, coffrets scellés et pièces de collection</small>
+      </div>
+      <div>
+        <span class="trust-icon">🛒</span>
+        <strong>Panier multi-articles &amp; WhatsApp</strong>
+        <small>Ajoutez vos articles ou commandez en direct</small>
+      </div>
+      <div>
+        <span class="trust-icon">◎</span>
+        <strong>Livraison partout en Tunisie</strong>
+        <small>Confirmation rapide avant expédition</small>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> CATALOGUE DRESSEUR</div>
+          <h2>La boutique<span>.</span></h2>
+        </div>
+        <p>Des cartes pour les collectionneurs.<br>Des découvertes pour tous les dresseurs.</p>
+      </div>
+
+      <div class="catalog-tools">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="product-search" type="search" placeholder="Rechercher un coffret, booster, Dracaufeu, 30e Anniversaire..." aria-label="Rechercher un produit">
+        </label>
+        <div class="tools-right">
+          <label class="price-filter-box">
+            <span>Budget max :</span>
+            <select id="price-filter" aria-label="Filtrer par budget maximum">
+              <option value="all">Tous les prix</option>
+              <option value="200">Jusqu'à 200 DT</option>
+              <option value="500">Jusqu'à 500 DT</option>
+              <option value="1000">Jusqu'à 1 000 DT</option>
+              <option value="3500">Jusqu'à 3 500 DT</option>
+            </select>
+          </label>
+          <label class="sort-box">
+            <span>Trier :</span>
+            <select id="product-sort" aria-label="Trier les produits">
+              <option value="featured">À la une</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="name">Nom A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="catalog-meta">
+        <span id="product-count" aria-live="polite"></span>
+        <div class="meta-actions">
+          <label class="stock-toggle">
+            <input type="checkbox" id="available-only">
+            <span>En stock uniquement</span>
+          </label>
+          <button id="favorites-filter" class="favorites-filter" type="button" aria-pressed="false">
+            ♥ Mes favoris <span id="favorites-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="Tous">Tout voir</button>
+        <button class="filter" data-category="Displays">Displays</button>
+        <button class="filter" data-category="Cartes rares">Cartes rares</button>
+        
+        <button class="filter" data-category="Paquets">Paquets</button>
+        <button class="filter" data-label="special">Édition spéciale</button>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <span>⌕</span>
+        <h3>Aucun produit trouvé</h3>
+        <p>Essayez un autre mot-clé, un autre budget ou une autre catégorie.</p>
+        <button type="button" id="reset-catalog">Réinitialiser les filtres</button>
+      </div>
+    </section>
+
+    <section class="how-section" aria-labelledby="how-title">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> COMMENT COMMANDER</div>
+      <h2 id="how-title">Votre prochaine trouvaille<br><span>en trois étapes.</span></h2>
+      <div class="steps-grid">
+        <article>
+          <span>01</span>
+          <h3>Explorez &amp; sélectionnez</h3>
+          <p>Parcourez le catalogue, ouvrez l'aperçu rapide et ajoutez vos articles favoris au panier.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Contactez-nous</h3>
+          <p>Envoyez votre sélection sur WhatsApp pour confirmer la disponibilité et les détails de l'article.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Finalisez</h3>
+          <p>Convenez avec nous des modalités de commande et de livraison partout en Tunisie.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="banner" id="about">
+      <div class="banner-symbol">✦</div>
+      <div>
+        <div class="eyebrow">PokémonTunisie</div>
+        <h2>La passion des cartes.<br><span>Le plaisir de collectionner.</span></h2>
+        <p>Une boutique pensée pour les fans et collectionneurs Pokémon en Tunisie, avec un accompagnement direct et transparent.</p>
+      </div>
+      <a class="btn btn-light" href="#contact">Nous contacter <span>↗</span></a>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> BESOIN D’AIDE ?</div>
+      <h2>Questions <span>fréquentes.</span></h2>
+      <div class="faq-list">
+        <details>
+          <summary>Comment passer une commande ?</summary>
+          <p>Ajoutez un ou plusieurs articles au panier ou cliquez directement sur « Commander » sur une fiche produit : un message récapitulatif prêt à envoyer s'ouvrira sur WhatsApp.</p>
+        </details>
+        <details>
+          <summary>Les articles sont-ils authentiques et disponibles ?</summary>
+          <p>Tous nos articles sont sélectionnés avec soin pour les collectionneurs. La disponibilité pouvant évoluer rapidement, nous confirmons toujours le stock avec vous sur WhatsApp avant de finaliser la commande.</p>
+        </details>
+        <details>
+          <summary>Quelles sont les modalités et frais de livraison en Tunisie ?</summary>
+          <p>Nous livrons partout en Tunisie. Contactez-nous sur WhatsApp afin de vérifier les frais, délais et options de règlement (espèces à la livraison ou virement) selon votre gouvernorat.</p>
+        </details>
+        <details>
+          <summary>Comment demander des photos supplémentaires ou des détails sur un article ?</summary>
+          <p>Écrivez-nous sur WhatsApp, par e-mail à pokimontunisie@gmail.com ou sur Instagram (@pokemon.tunisie) en précisant le nom de l'article.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> UNE QUESTION ?</div>
+        <h2>On vous répond<br><span>avec plaisir.</span></h2>
+      </div>
+      <div class="contact-card">
+        <p>Pour vérifier la disponibilité d'une carte ou passer commande, contactez-nous directement.</p>
+        <a class="contact-link" id="whatsapp-link" href="#" target="_blank" rel="noopener">Commander sur WhatsApp <span>↗</span></a>
+        <a class="contact-link secondary" href="mailto:pokimontunisie@gmail.com">pokimontunisie@gmail.com <span>↗</span></a>
+        <small>Instagram : <a href="https://www.instagram.com/pokemon.tunisie/" target="_blank" rel="noopener noreferrer">@pokemon.tunisie</a> · Livraison partout en Tunisie</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top" aria-label="PokémonTunisie - accueil">
+      <img class="brand-logo" src="images/pokemon-tunisie-logo.jpg" alt="Logo PokémonTunisie">
+      <span class="brand-name">PokémonTunisie</span>
+    </a>
+    <span>© 2026 PokémonTunisie · Licence BSD-3-Clause</span>
+    <a href="#shop">Boutique</a>
+    <a href="#faq">FAQ</a>
+    <a href="CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a>
+    <a href="LICENSE" target="_blank" rel="noopener noreferrer">Licence BSD-3-Clause</a>
+    <a href="https://www.netlify.com/" target="_blank" rel="noopener noreferrer">This site is powered by Netlify</a>
+    <a href="#top">Retour en haut ↑</a>
+  </footer>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="Panier d'achat">
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <span class="cart-kicker">SÉLECTION DRESSEUR</span>
+          <h3>Votre panier</h3>
+        </div>
+        <button class="modal-close" id="close-cart-btn" type="button" aria-label="Fermer le panier">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-footer" id="cart-footer">
+        <div class="cart-total-row">
+          <span>Total estimé</span>
+          <strong id="cart-total">0 DT</strong>
+        </div>
+        <p class="cart-note">La disponibilité et la livraison en Tunisie sont confirmées sur WhatsApp.</p>
+        <a class="cart-checkout-btn" id="cart-whatsapp-checkout" href="#" target="_blank" rel="noopener">
+          Finaliser sur WhatsApp ↗
+        </a>
+        <button class="cart-clear-btn" id="clear-cart-btn" type="button">Vider le panier</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Quick-View Modal -->
+  <div class="quickview-modal" id="quickview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="quickview-card">
+      <button class="modal-close" id="close-qv-btn" type="button" aria-label="Fermer l'aperçu">×</button>
+      <div class="quickview-media">
+        <span class="qv-badge" id="qv-label">ÉDITION</span>
+        <img id="qv-image" src="" alt="">
+      </div>
+      <div class="quickview-details">
+        <div class="qv-category" id="qv-category">CATÉGORIE</div>
+        <h3 id="qv-title">Titre du produit</h3>
+        <div class="qv-facts" aria-label="Informations sur le produit">
+          <div><span>Type</span><strong id="qv-type">—</strong></div>
+          <div><span>Catégorie</span><strong id="qv-family">—</strong></div>
+          <div><span>Édition</span><strong id="qv-edition">—</strong></div>
+        </div>
+        <div class="qv-price-row">
+          <span class="qv-price" id="qv-price">0 DT</span>
+          <span class="qv-stock" id="qv-stock">Disponible</span>
+        </div>
+        <p class="qv-desc" id="qv-desc">Découvrez les détails de cet article.</p>
+        <div class="qv-actions">
+          <button class="qv-add-cart" id="qv-add-cart" type="button">+ Ajouter au panier</button>
+          <a class="qv-whatsapp" id="qv-whatsapp" href="#" target="_blank" rel="noopener">Commander sur WhatsApp ↗</a>
+          <button class="qv-zoom" id="qv-zoom" type="button">🔍 Agrandir l'image</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div class="photo-lightbox" id="photo-lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Fermer">×</button>
+    <img class="lightbox-image" id="lightbox-image" src="" alt="">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <a class="floating-whatsapp" href="https://wa.me/33769558415?text=Bonjour%20Pok%C3%A9monTunisie%20%21" target="_blank" rel="noopener" aria-label="Écrire à PokémonTunisie sur WhatsApp">
+    ✆ <span>Nous contacter</span>
+  </a>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

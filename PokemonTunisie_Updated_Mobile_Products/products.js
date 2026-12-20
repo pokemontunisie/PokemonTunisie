@@ -1,0 +1,325 @@
+// Catalogue PokémonTunisie — catégories = familles ; type = format du produit.
+const products = [
+  {
+    "name": "Dracaufeu reprint 30 ans",
+    "category": "Cartes rares",
+    "type": "Carte à collectionner",
+    "price": 1000,
+    "image": "images/Dracaufeu reprint 30 ans.png",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Carte Dracaufeu Reprint 30 ans.",
+    "available": true
+  },
+  {
+    "name": "Dracaufeu VSTAR au sommet doré PSA 9",
+    "category": "Cartes rares",
+    "type": "Carte gradée PSA 9",
+    "price": 500,
+    "image": "images/Charizard VSTAR Cosmic Showcase.jpg",
+    "label": "CARTE GRADÉE",
+    "specialEdition": false,
+    "description": "Carte Dracaufeu VSTAR gradée PSA 9.",
+    "available": true
+  },
+  {
+    "name": "Display Pokémon Collection 30ème Anniversaire",
+    "category": "Displays",
+    "type": "Display",
+    "price": 500,
+    "image": "images/30th Celebration Pokémon Box Showcase.jpg",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Display de la collection Pokémon du 30ᵉ anniversaire.",
+    "available": true
+  },
+  {
+    "name": "Coffrets Classeur Pokémon – 30 Ans",
+    "category": "Displays",
+    "type": "Coffret classeur",
+    "price": 450,
+    "image": "images/Pokémon 30th Anniversary Collection Showcase.jpg",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Coffret classeur de la collection Pokémon des 30 ans.",
+    "available": true
+  },
+  {
+    "name": "Collection Ultra-Premium 30ᵉ Anniversaire – Soirée (featuring Noctali-ex / Umbreon)",
+    "category": "Displays",
+    "type": "Coffret Ultra-Premium",
+    "price": 3000,
+    "image": "images/Cosmic Pokémon Anniversary Showcase.jpg",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection Ultra-Premium du 30ᵉ anniversaire — édition Soirée, avec Noctali-ex / Umbreon.",
+    "available": true,
+    "orderOnly": true
+  },
+  {
+    "name": "Collection Ultra-Premium 30ᵉ Anniversaire – Journée (featuring Mentali-ex / Espeon)",
+    "category": "Displays",
+    "type": "Coffret Ultra-Premium",
+    "price": 3000,
+    "image": "images/Pokémon Cosmic Celebration Collection.jpg",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection Ultra-Premium du 30ᵉ anniversaire — édition Journée, avec Mentali-ex / Espeon.",
+    "available": true,
+    "orderOnly": true
+  },
+  {
+    "name": "Boîte Méga-Dracaufeu Y-ex",
+    "category": "Displays",
+    "type": "Boîte / Tin",
+    "price": 200,
+    "image": "images/Mega Charizard Cosmic Tin Showcase.jpg",
+    "label": "MÉGA-ÉVOLUTION",
+    "specialEdition": true,
+    "description": "Boîte de collection Méga-Dracaufeu Y-ex.",
+    "available": true
+  },
+  {
+    "name": "Coffret Collection Illustration Scalpereur",
+    "category": "Displays",
+    "type": "Coffret collection",
+    "price": 200,
+    "image": "images/Scalperreur Collection_ Cosmic Golden Showcase.jpg",
+    "label": "COLLECTION",
+    "specialEdition": false,
+    "description": "Coffret Collection Illustration Scalpereur.",
+    "available": true
+  },
+  {
+    "name": "Blister EV10 Rivalités Destinées",
+    "category": "Paquets",
+    "type": "Blister",
+    "price": 60,
+    "image": "images/Pokémon Booster Packs on a Cosmic Pedestal.jpg",
+    "label": "BLISTER",
+    "specialEdition": false,
+    "description": "Blister de l’extension EV10 Rivalités Destinées.",
+    "available": true
+  },
+  {
+    "name": "Blister Règne Delta",
+    "category": "Paquets",
+    "type": "Blister",
+    "price": 45,
+    "image": "images/Cosmic Mega Evolution Booster Showcase.jpg",
+    "label": "VINTAGE",
+    "specialEdition": false,
+    "description": "Blister de l’extension Règne Delta — classé dans Paquets, avec badge Vintage.",
+    "available": true
+  },
+  {
+    "name": "Booster Reprint 30 ans",
+    "category": "Paquets",
+    "type": "Booster",
+    "price": 600,
+    "image": "images/Pokémon 30th Celebration Pack Spectacle.jpg",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Booster Reprint pour le 30ᵉ anniversaire.",
+    "available": false
+  },
+  {
+    "name": "Collection Premium Métamorph 30ᵉ Anniversaire",
+    "category": "Displays",
+    "type": "Coffret Premium",
+    "price": 750,
+    "image": "images/Radiant Pokémon Collection Showcase.jpg",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection Premium Métamorph du 30ᵉ anniversaire.",
+    "available": true
+  },
+  {
+    "name": "Coffret Dresseur d'élite Méga-Évolution – Héros Transcendants (défaut de scellage)",
+    "category": "Displays",
+    "type": "ETB — Coffret Dresseur d’élite",
+    "price": 700,
+    "image": "images/Cosmic Pokémon Elite Trainer Box.jpg",
+    "label": "MÉGA-ÉVOLUTION",
+    "specialEdition": true,
+    "description": "Coffret Dresseur d’élite Méga-Évolution — Héros Transcendants (défaut de scellage).",
+    "available": true
+  },
+  {
+    "name": "Lot de boosters 30ᵉ Anniversaire",
+    "category": "Paquets",
+    "type": "Lot de boosters",
+    "price": 450,
+    "image": "images/Cosmic Pokémon 30th Anniversary Booster Box.jpg",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Lot de boosters du 30ᵉ anniversaire.",
+    "available": true
+  },
+  {
+    "name": "Bundle Nuit Noire",
+    "category": "Paquets",
+    "type": "Bundle",
+    "price": 230,
+    "image": "images/Mega-Evolution_ Nuit Noire Cosmic Display.jpg",
+    "label": "NUIT NOIRE",
+    "specialEdition": false,
+    "description": "Bundle Nuit Noire — produit classé dans les paquets / bundles.",
+    "available": true
+  },
+  {
+    "name": "Wailord ex collect aura 9.5",
+    "category": "Cartes rares",
+    "type": "Carte gradée 9.5 (GEM MINT)",
+    "price": 100,
+    "image": "images/Wailord ex Oceanic Graded Showcase.webp",
+    "label": "GEM MINT 9.5",
+    "specialEdition": false,
+    "description": "Carte Wailord ex japonaise 015/081 d’Abyss Eye, présentée dans un boîtier de gradation GEM MINT 9.5.",
+    "available": true
+  },
+  {
+    "name": "Coffret premier partenaire série 1",
+    "category": "Displays",
+    "type": "Coffret — Collection Illustration",
+    "price": 350,
+    "image": "images/Coffret Pokémon dans un halo cosmique.webp",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection Illustration Premiers Partenaires — Série 1 : pack promo de trois cartes, deux boosters et une feuille d’autocollants.",
+    "available": true
+  },
+  {
+    "name": "Méga Lucario ex psa 10",
+    "category": "Cartes rares",
+    "type": "Carte gradée PSA 10",
+    "price": 350,
+    "image": "images/Mega Lucario ex Neon Arena Showcase.webp",
+    "label": "PSA 10",
+    "specialEdition": false,
+    "description": "Carte japonaise Méga Lucario ex 228/193 MA de M2a, gradée PSA 10 selon l’étiquette visible.",
+    "available": true
+  },
+  {
+    "name": "Méga Gengar ex PSA 10",
+    "category": "Cartes rares",
+    "type": "Carte gradée PSA 10",
+    "price": 350,
+    "image": "images/Neon Cosmic Mega Gengar Card Showcase.webp",
+    "label": "PSA 10",
+    "specialEdition": false,
+    "description": "Carte japonaise Méga Gengar ex 230/193 MA de M2a, gradée PSA 10 selon l’étiquette visible.",
+    "available": true
+  },
+  {
+    "name": "Coffret premier partenaire série 2",
+    "category": "Displays",
+    "type": "Coffret — Collection Illustration",
+    "price": 250,
+    "image": "images/Cosmic Pokémon Collection Showcase.webp",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection Illustration Premiers Partenaires — Série 2 : pack promo de trois cartes, deux boosters et une feuille d’autocollants.",
+    "available": true
+  },
+  {
+    "name": "Carchacrok ex de Cynthia",
+    "category": "Cartes rares",
+    "type": "Carte à collectionner",
+    "price": 900,
+    "image": "images/Cynthia’s Garchomp ex Cosmic Display.webp",
+    "specialEdition": false,
+    "description": "Carte Carchacrok ex de Cynthia 232/182 de Rivalités Destinées.",
+    "available": false
+  },
+  {
+    "name": "Booster 30 ans",
+    "category": "Paquets",
+    "type": "Booster",
+    "price": 100,
+    "image": "images/Electric Pokémon Booster Pack Showcase.webp",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Booster Pokémon de la collection commémorative des 30 ans.",
+    "available": true
+  },
+  {
+    "name": "Bundle règne delta",
+    "category": "Paquets",
+    "type": "Booster Bundle",
+    "price": 350,
+    "image": "images/Mega Evolution Delta Reign Showcase.webp",
+    "label": "MÉGA-ÉVOLUTION",
+    "specialEdition": false,
+    "description": "Booster Bundle Méga-Évolution — Règne Delta. Le format officiel Booster Bundle comprend six boosters.",
+    "available": true
+  },
+  {
+    "name": "Coffret mew two",
+    "category": "Displays",
+    "type": "Coffret — Figure Collection",
+    "price": 450,
+    "image": "images/Pokémon 30th Anniversary Collection Glow.webp",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection Figure 30th Celebration — Mewtwo : une figurine sculptée, une carte promo foil, une carte grand format et cinq boosters 30th Celebration.",
+    "available": true
+  },
+  {
+    "name": "Coffret premier partenaire série 3",
+    "category": "Displays",
+    "type": "Coffret — Collection Illustration",
+    "price": 250,
+    "image": "images/Series 3 Pokémon Collection in Cosmic Glow.webp",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection Illustration Premiers Partenaires — Série 3 : pack promo de trois cartes, deux boosters et une feuille d’autocollants.",
+    "available": true
+  },
+  {
+    "name": "Dracaufeu x ex psa 10",
+    "category": "Cartes rares",
+    "type": "Carte gradée PSA 10",
+    "price": 1000,
+    "image": "images/Cosmic Mega Charizard X Showcase.webp",
+    "label": "PSA 10",
+    "specialEdition": false,
+    "description": "Carte Méga-Dracaufeu X ex 109/094 de Méga-Évolution — Flammes Fantasmagoriques, gradée PSA 10 selon l’étiquette visible.",
+    "available": true
+  },
+  {
+    "name": "Classeur 30 ans",
+    "category": "Displays",
+    "type": "Classeur 9 cases",
+    "price": 150,
+    "image": "images/Electrified Pikachu Trading Card Binder.webp",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Classeur Pokémon 30th Celebration à neuf pochettes, accompagné de cinq boosters de l’extension 30th Celebration.",
+    "available": true
+  },
+  {
+    "name": "Plumeline psa 9",
+    "category": "Cartes rares",
+    "type": "Carte gradée PSA 9",
+    "price": 300,
+    "image": "images/Oricorio ex_ Fiery Holographic Showcase.webp",
+    "label": "PSA 9",
+    "specialEdition": false,
+    "description": "Carte Plumeline ex 024 de la série Mega Evolution Black Star Promos, gradée PSA 9 selon l’étiquette visible.",
+    "available": true
+  },
+
+  {
+    "name": "Tripack 30 ans",
+    "category": "Paquets",
+    "type": "Blister — Tripack (3 boosters)",
+    "price": 200,
+    "image": "images/Tripack 30 ans - Collection autocollant réajustable.webp",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection autocollant réajustable du 30ᵉ anniversaire : 3 boosters Pokémon 30ᵉ Anniversaire, 1 carte promo brillante (Lucario ou Noadkoko d’Alola selon le visuel) et 1 page d’autocollants réajustables.",
+    "available": true
+  }
+
+];
