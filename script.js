@@ -76,7 +76,7 @@ function renderProducts() {
     const isFav = favorites.has(p.name);
     return `
       <article class="product-card" data-index="${idx}">
-        <div class="product-image" title="Cliquer pour agrandir">
+        <div class="product-image qv-trigger" data-product-name="${safeText(p.name)}" title="Ouvrir la fiche produit" role="button" tabindex="0" aria-label="Ouvrir la fiche de ${safeText(p.name)}">
           <span class="product-label">${safeText(p.label || p.type || p.category)}</span>
           <button class="favorite-btn ${isFav ? "is-favorite" : ""}" type="button" data-favorite="${safeText(p.name)}" aria-label="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}" aria-pressed="${isFav}">${isFav ? "♥" : "♡"}</button>
           ${p.image
@@ -292,6 +292,14 @@ favoritesButton.addEventListener("click", () => {
   renderProducts();
 });
 
+grid.addEventListener("keydown", event => {
+  const imageSurface = event.target.closest(".product-image[data-product-name]");
+  if (imageSurface && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    openQuickView(imageSurface.dataset.productName);
+  }
+});
+
 grid.addEventListener("click", event => {
   const favorite = event.target.closest("[data-favorite]");
   if (favorite) {
@@ -315,8 +323,6 @@ grid.addEventListener("click", event => {
     return;
   }
 
-  const photo = event.target.closest(".product-photo");
-  if (photo && photo.style.display !== "none") openProductPhoto(photo);
 });
 
 document.getElementById("reset-catalog").addEventListener("click", () => {

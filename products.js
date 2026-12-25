@@ -9,7 +9,7 @@ const products = [
     "label": "30ᵉ ANNIVERSAIRE",
     "specialEdition": true,
     "description": "Carte Dracaufeu Reprint 30 ans.",
-    "available": true
+    "available": false
   },
   {
     "name": "Dracaufeu VSTAR au sommet doré PSA 9",
@@ -20,7 +20,7 @@ const products = [
     "label": "CARTE GRADÉE",
     "specialEdition": false,
     "description": "Carte Dracaufeu VSTAR gradée PSA 9.",
-    "available": true
+    "available": false
   },
   {
     "name": "Display Pokémon Collection 30ème Anniversaire",
@@ -67,6 +67,28 @@ const products = [
     "description": "Collection Ultra-Premium du 30ᵉ anniversaire — édition Journée, avec Mentali-ex / Espeon.",
     "available": true,
     "orderOnly": true
+  },
+  {
+    "name": "Collection Ultra-Premium 30ᵉ Anniversaire – Soirée (featuring Noctali-ex / Umbreon) — Exemplaire vendu",
+    "category": "Displays",
+    "type": "Coffret Ultra-Premium",
+    "price": 3000,
+    "image": "images/Cosmic Pokémon Anniversary Showcase.jpg",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection Ultra-Premium du 30ᵉ anniversaire — édition Soirée, avec Noctali-ex / Umbreon.",
+    "available": false
+  },
+  {
+    "name": "Collection Ultra-Premium 30ᵉ Anniversaire – Journée (featuring Mentali-ex / Espeon) — Exemplaire vendu",
+    "category": "Displays",
+    "type": "Coffret Ultra-Premium",
+    "price": 3000,
+    "image": "images/Pokémon Cosmic Celebration Collection.jpg",
+    "label": "30ᵉ ANNIVERSAIRE",
+    "specialEdition": true,
+    "description": "Collection Ultra-Premium du 30ᵉ anniversaire — édition Journée, avec Mentali-ex / Espeon.",
+    "available": false
   },
   {
     "name": "Boîte Méga-Dracaufeu Y-ex",
@@ -309,7 +331,6 @@ const products = [
     "description": "Carte Plumeline ex 024 de la série Mega Evolution Black Star Promos, gradée PSA 9 selon l’étiquette visible.",
     "available": true
   },
-
   {
     "name": "Tripack 30 ans",
     "category": "Paquets",
@@ -321,5 +342,4 @@ const products = [
     "description": "Collection autocollant réajustable du 30ᵉ anniversaire : 3 boosters Pokémon 30ᵉ Anniversaire, 1 carte promo brillante (Lucario ou Noadkoko d’Alola selon le visuel) et 1 page d’autocollants réajustables.",
     "available": true
   }
-
 ];
